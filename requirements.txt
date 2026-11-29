@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+sqlalchemy
+pymupdf
+pydantic
+chromadb
+langchain
+langchain-core
+langchain-google-genai
+langchain-chroma
