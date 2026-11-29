@@ -23,9 +23,9 @@ from backend.rag_engine import (
     generate_grounded_quiz,
     retrieve_topic_context,
 )
-from backend.seed_demo import hash_password
+from backend.seed_demo import hash_password, seed_demo_data
 
-init_db()
+seed_demo_data()  
 
 app = FastAPI(title="AI-Powered Diagnostic Study Application")
 
@@ -36,6 +36,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/")
+def health_check():
+    return {"status": "running", "app": "AI-Powered Diagnostic Study Assistant"}
 
 @app.post("/api/login", response_model=LoginResponse)
 def login(data: LoginRequest, db: Session = Depends(get_db)):
